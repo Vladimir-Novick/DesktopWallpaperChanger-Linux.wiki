@@ -1,6 +1,6 @@
 * 1 - You must create new file on a folder: ~/.config/autostart
 
-    File name : ~/.config/autostart/unlock_monitor.desktop
+   Create a file  : ~/.config/autostart/unlock_monitor.desktop , with these contents:
 
 		
 		[Desktop Entry]
@@ -16,10 +16,9 @@
 		
 
 
-* 2 - Create new bash file
+* 2 - Create new bash file /usr/local/bin/unlock_monitor , with these contents:
 
-    file: /usr/local/bin/unlock_monitor
-
+  
 		#!/bin/bash
 		dbus-monitor --session "type=signal,interface=com.canonical.Unity.Session" --pr$
 		| while read dbusmsg; do
@@ -29,9 +28,12 @@
      		   # ...
   		  fi
 		done
+
 * 3  - set files as executable:
 
 				
 		sudo chmode a+x /usr/local/bin/unlock_monitor
 		sudo chmode a+x /var/lib/vlad/change_background.py
+
+ 4 - Reboot your machine to pick up the configuration changes. Simply reloading the DBus server configuration is not sufficient. 
 		
