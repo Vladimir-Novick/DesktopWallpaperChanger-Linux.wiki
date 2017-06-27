@@ -13,57 +13,55 @@
 
 2) Create file: /var/lib/vlad/change_background.py
 
+		
+		import locale
+		import os
+		import re
 
-	import locale
-	import os
-	import re
-
-	try:  # try python 3 import
-	    from urllib.request import urlopen
-	    from urllib.request import urlretrieve
-	    from configparser import ConfigParser
-	except ImportError:  # fall back to python2
-	    from urllib import urlretrieve
-	    from urllib2 import urlopen
-	    from ConfigParser import ConfigParser
-
-	import xml.etree.ElementTree as ET
-
-	import gi
-
-	gi.require_version('Gtk', '3.0')
-	gi.require_version('Notify', '0.7')
-	from gi.repository import Gio
-	from gi.repository import Gtk
-	from gi.repository import Notify
-
-	import random
-	import sys
-
-
-	def getFile(path):
-
-	  files = os.listdir(path);
-	  index = random.randrange(0, len(files));
-	  return files[index];
-
-	def change_background(filename):
-	    set_gsetting('org.gnome.desktop.background', 'picture-uri',
+		try:  # try python 3 import
+		 from urllib.request import urlopen
+		from urllib.request import urlretrieve
+		 from configparser import ConfigParser
+		except ImportError:  # fall back to python2
+		 from urllib import urlretrieve
+		from urllib2 import urlopen
+		from ConfigParser import ConfigParser
+		import xml.etree.ElementTree as ET
+		
+		import gi
+		
+		gi.require_version('Gtk', '3.0')
+		gi.require_version('Notify', '0.7')
+		from gi.repository import Gio
+		from gi.repository import Gtk
+		from gi.repository import Notify
+		
+		import random
+		import sys
+		
+		
+		def getFile(path):
+		files = os.listdir(path);
+		index = random.randrange(0, len(files));
+		return files[index];
+		
+		def change_background(filename):
+		set_gsetting('org.gnome.desktop.background', 'picture-uri',
 		         filename)
-	    
-	def set_gsetting(schema, key, value):
-	    gsettings = Gio.Settings.new(schema)
-	    gsettings.set_string(key, value)
-	    gsettings.apply()    
-
-	# replace with the actual path to the active  folder
-	path = "/home/vlad/Wallpapers"
-
-	fileName = getFile(path);
-
-	fullpash = "file://" + path + "/" + fileName;
-
-	change_background(fullpash);
+		    
+		def set_gsetting(schema, key, value):
+		gsettings = Gio.Settings.new(schema)
+		gsettings.set_string(key, value)
+		gsettings.apply()    
+		
+		# replace with the actual path to the active  folder
+		path = "/home/vlad/Wallpapers"
+		
+		fileName = getFile(path);
+		
+		fullpash = "file://" + path + "/" + fileName;
+		
+		change_background(fullpash);
 
 
 
@@ -71,6 +69,6 @@
 
 3 ) set file as executable 
 
-	sudo chmod a+x /var/lib/vlad/change_background.py
+		sudo chmod a+x /var/lib/vlad/change_background.py
 
 
