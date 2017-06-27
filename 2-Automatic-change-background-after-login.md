@@ -1,9 +1,4 @@
-###   create new file on a folder : ~/.config/autostart**
-
-File name :
-    
-	~/.config/autostart/change-wallpaper-autostart.desktop
-
+1 ) Create a file ~/.config/autostart/change-wallpaper-autostart.desktop , with these contents:
 
 	[Desktop Entry]
 		Type=Application
@@ -16,7 +11,7 @@ File name :
 		Comment[en_US]=
 		Comment=change background after login
 
-###  Create file: /var/lib/vlad/change_background.py
+2) Create file: /var/lib/vlad/change_background.py
 
 
 	import locale
@@ -74,7 +69,8 @@ File name :
 
 
 
-###  set file as executable 
+3 ) set file as executable 
+
 	sudo chmod a+x /var/lib/vlad/change_background.py
 
 
