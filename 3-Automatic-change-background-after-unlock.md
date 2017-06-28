@@ -31,6 +31,8 @@
   		  fi
 		done
 
+The dbus-monitor is used to start a session bus instance of dbus-daemon from a shell script. It would normally be called from a user's login scripts.
+
 * 3  - set files as executable:
 
 				
