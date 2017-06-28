@@ -1,3 +1,5 @@
+### You need the dbus-monitor and user autostart configuration.
+
 * 1 - You must create new file on a folder: ~/.config/autostart
 
    Create a file  : ~/.config/autostart/unlock_monitor.desktop , with these contents:
