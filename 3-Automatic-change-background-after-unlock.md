@@ -36,8 +36,8 @@ The dbus-monitor is used to start a session bus instance of dbus-daemon from a s
 * 3  - set files as executable:
 
 				
-		sudo chmode a+x /usr/local/bin/unlock_monitor
-		sudo chmode a+x /var/lib/vlad/change_background.py
+		sudo chmod a+x /usr/local/bin/unlock_monitor
+		sudo chmod a+x /var/lib/vlad/change_background.py
 
  4 - Reboot your machine to pick up the configuration changes. Simply reloading the DBus server configuration is not sufficient. 
 		
